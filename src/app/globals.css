@@ -157,9 +157,27 @@ body {
   .hero-barrido: el texto aparece de izquierda a derecha con un borde suave (máscara que se corre).
   .hero-entrada: aparece desde la izquierda. --retraso escalona.
 */
-/* Foto del hero: arranca borrosa y algo oscura, y se aclara al ritmo del título */
+/*
+  Foto del hero: arranca borrosa y algo oscura, y se aclara al ritmo del título.
+  En celular solo se acerca: desenfocar una foto a pantalla completa traba los equipos modestos.
+*/
 .hero-fondo {
-  animation: hero-desenfoque 1.6s cubic-bezier(0.3, 0, 0.2, 1) 150ms backwards;
+  animation: hero-acercar 1.6s cubic-bezier(0.3, 0, 0.2, 1) 150ms backwards;
+}
+
+@media (min-width: 64rem) {
+  .hero-fondo {
+    animation-name: hero-desenfoque;
+  }
+}
+
+@keyframes hero-acercar {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: none;
+  }
 }
 
 @keyframes hero-desenfoque {
@@ -185,6 +203,20 @@ body {
 .hero-entrada {
   animation: revelar-izq 1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   animation-delay: var(--retraso, 0ms);
+}
+
+/* Para la foto principal: se desliza pero se ve desde el primer momento (Google mide cuándo aparece) */
+.hero-foto {
+  animation: hero-foto 1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+@keyframes hero-foto {
+  from {
+    transform: translateX(-28px);
+  }
+  to {
+    transform: none;
+  }
 }
 
 .hero-entrada-der {
@@ -263,6 +295,7 @@ body {
   [data-revelar="visible"] .revelar-foto,
   .hero-fondo,
   .hero-barrido,
+  .hero-foto,
   .hero-entrada,
   .hero-entrada-der,
   .hero-linea {

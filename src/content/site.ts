@@ -44,6 +44,9 @@ export const site = {
   contacto: {
     ciudad: "La Plata, Buenos Aires",
     horario: "Lunes a viernes de 8 a 18 hs",
+    // Los mismos horarios, para los datos que lee Google (lib/seo.ts)
+    abre: "08:00",
+    cierra: "18:00",
     email: "colavita.estudiojuridico@gmail.com",
   },
 

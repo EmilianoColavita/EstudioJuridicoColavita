@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { BookOpen, Download } from "lucide-react";
 import { VolverAPublicaciones } from "@/components/publicaciones/VolverAPublicaciones";
@@ -11,20 +10,17 @@ import { publicaciones } from "@/content/publicaciones";
 import { libro } from "@/content/publicaciones/libro";
 import { site } from "@/content/site";
 import { retraso } from "@/lib/animaciones";
+import { metadataPagina } from "@/lib/seo";
 
 const url = `/publicaciones/${libro.slug}`;
 
-export const metadata: Metadata = {
-  title: { absolute: libro.seo.title },
-  description: libro.seo.description,
-  alternates: { canonical: url },
-  openGraph: {
-    title: libro.seo.title,
-    description: libro.seo.description,
-    url,
-    images: [libro.tapa.src],
-  },
-};
+export const metadata = metadataPagina({
+  titulo: libro.seo.title,
+  descripcion: libro.seo.description,
+  ruta: url,
+  imagen: libro.slug,
+  tituloCompleto: true,
+});
 
 const boton =
   "inline-flex min-h-13 items-center justify-center gap-3 rounded-full border border-gold px-7 py-3 font-semibold transition";
@@ -42,11 +38,11 @@ export default function LibroPage() {
               alt={libro.tapa.alt}
               width={libro.tapa.width}
               height={libro.tapa.height}
-              priority
+              loading="eager"
+              fetchPriority="high"
               quality={90}
               sizes="(min-width: 1024px) 380px, 288px"
-              className="hero-entrada mx-auto w-full max-w-72 rounded-sm border border-white/15 lg:max-w-none"
-              style={retraso(100)}
+              className="hero-foto mx-auto w-full max-w-72 rounded-sm border border-white/15 lg:max-w-none"
             />
             <div>
               <p

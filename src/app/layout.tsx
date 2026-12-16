@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { site } from "@/content/site";
+import { estudioJsonLd } from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({
@@ -17,14 +19,13 @@ const playfair = Playfair_Display({
   subsets: ["latin"],
 });
 
-// TODO paso 7: JSON-LD LegalService, Open Graph completo y GTM
+// TODO paso 8: GTM
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: `${site.nombre} | Abogados en La Plata`,
     template: `%s | ${site.nombre}`,
   },
-  openGraph: { locale: "es_AR", siteName: site.nombre, type: "website" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <JsonLd data={estudioJsonLd} />
       </body>
     </html>
   );

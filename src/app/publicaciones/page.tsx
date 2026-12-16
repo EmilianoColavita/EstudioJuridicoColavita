@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { PublicacionesGrid } from "@/components/publicaciones/PublicacionesGrid";
 import { CierreWhatsApp } from "@/components/sections/CierreWhatsApp";
 import { Container } from "@/components/ui/Container";
@@ -8,17 +7,14 @@ import { WhatsAppFloating } from "@/components/whatsapp/WhatsAppFloating";
 import { publicaciones } from "@/content/publicaciones";
 import { site } from "@/content/site";
 import { retraso } from "@/lib/animaciones";
+import { metadataPagina } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: publicaciones.seo.title,
-  description: publicaciones.seo.description,
-  alternates: { canonical: "/publicaciones" },
-  openGraph: {
-    title: publicaciones.seo.title,
-    description: publicaciones.seo.description,
-    url: "/publicaciones",
-  },
-};
+export const metadata = metadataPagina({
+  titulo: publicaciones.seo.title,
+  descripcion: publicaciones.seo.description,
+  ruta: "/publicaciones",
+  imagen: "publicaciones",
+});
 
 export default function PublicacionesPage() {
   return (

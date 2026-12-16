@@ -30,16 +30,14 @@ export function PerfilHero({
     <section className="relative isolate overflow-hidden border-b border-gold/40 text-white">
       <FondoLuz luz="izquierda" />
       <Container className="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[5fr_7fr] lg:gap-16">
-        <div
-          className="hero-entrada mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-gold lg:max-w-none"
-          style={retraso(100)}
-        >
+        <div className="hero-foto mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-gold lg:max-w-none">
           <Image
             src={abogado.foto.src}
             alt={abogado.foto.alt}
             width={abogado.foto.width}
             height={abogado.foto.height}
-            priority
+            loading="eager"
+            fetchPriority="high"
             quality={90}
             sizes="(min-width: 1024px) 440px, (min-width: 640px) 384px, 100vw"
             className="aspect-[3/4] w-full object-cover object-center"

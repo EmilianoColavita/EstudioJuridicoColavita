@@ -3,8 +3,11 @@ import { notFound } from "next/navigation";
 import { SectionRenderer } from "@/components/sections/SectionRenderer";
 import { WhatsAppFloating } from "@/components/whatsapp/WhatsAppFloating";
 import { areas, getArea } from "@/content/areas";
+import { metadataPagina } from "@/lib/seo";
 
-// Con cacheComponents no existe `dynamicParams = false`: los slugs desconocidos se cortan con notFound()
+// Solo existen las áreas del registro: cualquier otra dirección da 404
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return areas.map((a) => ({ area: a.slug }));
 }
@@ -14,16 +17,12 @@ export async function generateMetadata({
 }: PageProps<"/[area]">): Promise<Metadata> {
   const area = getArea((await params).area);
   if (!area) return {};
-  return {
-    title: area.seo.title,
-    description: area.seo.description,
-    alternates: { canonical: `/${area.slug}` },
-    openGraph: {
-      title: area.seo.title,
-      description: area.seo.description,
-      url: `/${area.slug}`,
-    },
-  };
+  return metadataPagina({
+    titulo: area.seo.title,
+    descripcion: area.seo.description,
+    ruta: `/${area.slug}`,
+    imagen: area.slug,
+  });
 }
 
 export default async function AreaPage({ params }: PageProps<"/[area]">) {

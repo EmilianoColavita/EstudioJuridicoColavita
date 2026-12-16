@@ -11,7 +11,16 @@ import { WhatsAppButton } from "@/components/whatsapp/WhatsAppButton";
 import { WhatsAppFloating } from "@/components/whatsapp/WhatsAppFloating";
 import { home } from "@/content/home";
 import { site } from "@/content/site";
+import { metadataPagina } from "@/lib/seo";
 import fondoCatedral from "../../public/images/background-catedral.jpg";
+
+export const metadata = metadataPagina({
+  titulo: home.seo.title,
+  descripcion: home.seo.description,
+  ruta: "/",
+  imagen: "inicio",
+  tituloCompleto: true,
+});
 
 export default function Home() {
   return (
@@ -32,7 +41,8 @@ export default function Home() {
             src={fondoCatedral}
             alt=""
             fill
-            priority
+            loading="eager"
+            fetchPriority="high"
             quality={90}
             sizes="(min-width: 1280px) 82vw, 100vw"
             placeholder="blur"

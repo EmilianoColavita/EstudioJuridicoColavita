@@ -21,7 +21,8 @@ export function Hero({ seccion, area }: SeccionProps<"hero">) {
             src={seccion.imagenFondo.src}
             alt=""
             fill
-            priority
+            loading="eager"
+            fetchPriority="high"
             quality={85}
             sizes="100vw"
             className={`object-cover object-[75%_center] ${seccion.veloFuerte ? "saturate-50" : "brightness-110"}`}

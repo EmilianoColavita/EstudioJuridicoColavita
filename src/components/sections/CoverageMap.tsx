@@ -112,6 +112,14 @@ export function CoverageMap({
               className="mapa-zoom mx-auto h-[min(68svh,40rem)] w-auto max-w-full overflow-visible [--zoom-mapa:1.05] lg:[--zoom-mapa:1.12]"
             >
               <defs>
+                {/* Contorno una sola vez: se reusa para el halo y para las provincias */}
+                <g id="mapa-provincias">
+                  {provincias.map((p) => (
+                    <path key={p.nombre} d={p.d}>
+                      <title>{p.nombre}</title>
+                    </path>
+                  ))}
+                </g>
                 <filter
                   id="mapa-brillo"
                   x="-20%"
@@ -156,9 +164,7 @@ export function CoverageMap({
                 className="fill-none stroke-gold/70"
                 strokeWidth="3"
               >
-                {provincias.map((p) => (
-                  <path key={p.nombre} d={p.d} />
-                ))}
+                <use href="#mapa-provincias" />
               </g>
 
               {/* Provincias */}
@@ -167,11 +173,7 @@ export function CoverageMap({
                 className="stroke-gold/55"
                 strokeWidth="0.6"
               >
-                {provincias.map((p) => (
-                  <path key={p.nombre} d={p.d}>
-                    <title>{p.nombre}</title>
-                  </path>
-                ))}
+                <use href="#mapa-provincias" />
               </g>
 
               {/* Reflejo de luz al pie del mapa */}

@@ -8,6 +8,13 @@ import type { Imagen } from "./site";
 // - Dr. Colavita: sale de quienes-somos.ts.
 // - Cobertura: textos del mockup de Emiliano; antetítulo y texto basados en "Cobertura nacional" del brief.
 export const home = {
+  // TODO: revisar con el cliente (el brief no los define)
+  seo: {
+    title: "Estudio Jurídico Colavita | Abogados en La Plata",
+    description:
+      "Abogados en La Plata: accidentes de tránsito, derecho laboral y ART, civil y comercial, y ciudadanías italiana y española. Atendemos en todo el país.",
+  },
+
   cobertura: {
     antetitulo: "Cobertura nacional",
     titulo: "Atendemos en todo el país",

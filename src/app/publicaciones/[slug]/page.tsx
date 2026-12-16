@@ -10,8 +10,11 @@ import { publicaciones } from "@/content/publicaciones";
 import { site } from "@/content/site";
 import { retraso } from "@/lib/animaciones";
 import { getPost, getPosts } from "@/lib/publicaciones";
+import { abogadoId, estudioId, metadataPagina } from "@/lib/seo";
 
-// Con cacheComponents no existe `dynamicParams = false`: los slugs desconocidos se cortan con notFound()
+// Solo existen los artículos publicados: cualquier otra dirección da 404
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return (await getPosts()).map((p) => ({ slug: p.slug }));
 }
@@ -21,19 +24,14 @@ export async function generateMetadata({
 }: PageProps<"/publicaciones/[slug]">): Promise<Metadata> {
   const post = await getPost((await params).slug);
   if (!post) return {};
-  const url = `/publicaciones/${post.slug}`;
-  return {
-    title: post.seo.title,
-    description: post.seo.description,
-    alternates: { canonical: url },
-    openGraph: {
-      title: post.seo.title,
-      description: post.seo.description,
-      url,
-      type: "article",
-      images: [post.imagen.src],
-    },
-  };
+  return metadataPagina({
+    titulo: post.seo.title,
+    descripcion: post.seo.description,
+    ruta: `/publicaciones/${post.slug}`,
+    imagen: post.slug,
+    tipo: "article",
+    tituloCompleto: true,
+  });
 }
 
 export default async function ArticuloPage({
@@ -51,7 +49,8 @@ export default async function ArticuloPage({
             src={post.imagen.src}
             alt=""
             fill
-            priority
+            loading="eager"
+            fetchPriority="high"
             sizes="100vw"
             className="hero-fondo -z-20 object-cover object-[50%_60%]"
           />
@@ -113,13 +112,14 @@ export default async function ArticuloPage({
           ...(post.fecha && { datePublished: post.fecha }),
           author: {
             "@type": "Person",
+            "@id": abogadoId,
             name: site.abogado.nombre,
             url: new URL("/quienes-somos", site.url).toString(),
           },
           publisher: {
-            "@type": "Organization",
+            "@type": "LegalService",
+            "@id": estudioId,
             name: site.nombre,
-            url: site.url,
           },
         }}
       />
