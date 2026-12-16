@@ -1,0 +1,11 @@
+.git
+.next
+.vercel
+.env*
+node_modules
+assets-originales
+# Solo la documentación de la raíz: public/docs (el PDF del libro) sí va
+/docs
+*.md
+Dockerfile
+.dockerignore

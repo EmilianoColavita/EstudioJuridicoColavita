@@ -36,7 +36,7 @@ export const posts: Post[] = [
       width: 1024,
       height: 683,
     },
-    // TODO: pedirle al cliente la fecha de la sentencia o de publicación
+    // Sin fecha, por decisión del cliente
     Contenido: ViolacionIntimidadWhatsApp,
   },
 ];
