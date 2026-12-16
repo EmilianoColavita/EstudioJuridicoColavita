@@ -1,7 +1,9 @@
 import Image from "next/image";
 import { AreasBands } from "@/components/sections/AreasBands";
 import { CoverageMap } from "@/components/sections/CoverageMap";
+import { InstagramBlock } from "@/components/sections/InstagramBlock";
 import { LawyerBlock } from "@/components/sections/LawyerBlock";
+import { UltimasPublicaciones } from "@/components/sections/UltimasPublicaciones";
 import { GoogleReviewsBadge } from "@/components/trust/GoogleReviewsBadge";
 import { Container } from "@/components/ui/Container";
 import { GoldDivider } from "@/components/ui/GoldDivider";
@@ -11,7 +13,6 @@ import { home } from "@/content/home";
 import { site } from "@/content/site";
 import fondoCatedral from "../../public/images/background-catedral.jpg";
 
-// TODO paso 5: falta Instagram y últimas publicaciones
 export default function Home() {
   return (
     <>
@@ -79,6 +80,8 @@ export default function Home() {
       />
       <CoverageMap id="cobertura" contenido={home.cobertura} />
       <LawyerBlock id="dr-colavita" contenido={home.drColavita} />
+      <UltimasPublicaciones id="publicaciones" contenido={home.publicaciones} />
+      <InstagramBlock id="instagram" contenido={home.instagram} />
       <WhatsAppFloating
         mensaje={site.whatsapp.mensajeGenerico}
         area="general"

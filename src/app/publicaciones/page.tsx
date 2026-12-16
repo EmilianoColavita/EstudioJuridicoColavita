@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
-import { PublicacionCard } from "@/components/publicaciones/PublicacionCard";
+import { PublicacionesGrid } from "@/components/publicaciones/PublicacionesGrid";
 import { CierreWhatsApp } from "@/components/sections/CierreWhatsApp";
 import { Container } from "@/components/ui/Container";
 import { FondoLuz } from "@/components/ui/FondoLuz";
 import { GoldDivider } from "@/components/ui/GoldDivider";
 import { WhatsAppFloating } from "@/components/whatsapp/WhatsAppFloating";
 import { publicaciones } from "@/content/publicaciones";
-import { libro } from "@/content/publicaciones/libro";
 import { site } from "@/content/site";
 import { retraso } from "@/lib/animaciones";
-import { getPosts } from "@/lib/publicaciones";
 
 export const metadata: Metadata = {
   title: publicaciones.seo.title,
@@ -22,8 +20,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function PublicacionesPage() {
-  const posts = await getPosts();
+export default function PublicacionesPage() {
   return (
     <>
       <section className="relative isolate overflow-hidden text-white">
@@ -36,34 +33,9 @@ export default async function PublicacionesPage() {
             <GoldDivider className="hero-linea" style={retraso(500)} />
           </div>
 
-          <ul
-            className="hero-entrada mt-12 grid gap-6 sm:mt-16 md:grid-cols-2"
-            style={retraso(600)}
-          >
-            {posts.map((post) => (
-              <li key={post.slug}>
-                <PublicacionCard
-                  href={`/publicaciones/${post.slug}`}
-                  categoria={post.categoria}
-                  titulo={post.titulo}
-                  resumen={post.resumen}
-                  imagen={post.imagen}
-                  accion={publicaciones.leerArticulo}
-                />
-              </li>
-            ))}
-            <li>
-              <PublicacionCard
-                href={`/publicaciones/${libro.slug}`}
-                categoria={libro.categoria}
-                titulo={`${libro.titulo}: ${libro.subtitulo}`}
-                resumen={libro.resumen}
-                imagen={libro.tapa}
-                accion={publicaciones.verLibro}
-                formato="tapa"
-              />
-            </li>
-          </ul>
+          <div className="hero-entrada mt-12 sm:mt-16" style={retraso(600)}>
+            <PublicacionesGrid titulo="h2" />
+          </div>
         </Container>
       </section>
       <CierreWhatsApp

@@ -49,6 +49,7 @@ export const site = {
 
   redes: {
     instagram: "https://www.instagram.com/colavita.estudiojuridico/",
+    instagramUsuario: "@colavita.estudiojuridico",
     facebook:
       "https://www.facebook.com/p/Colavita-Estudio-Jur%C3%ADdico-100078057280815/",
   },

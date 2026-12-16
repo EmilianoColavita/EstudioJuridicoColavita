@@ -15,6 +15,7 @@ export function PublicacionCard({
   imagen,
   accion,
   formato = "foto",
+  nivel: Titulo = "h2",
 }: {
   href: string;
   categoria: string;
@@ -23,6 +24,7 @@ export function PublicacionCard({
   imagen: Imagen;
   accion: string;
   formato?: "foto" | "tapa";
+  nivel?: "h2" | "h3";
 }) {
   const sizes = "(min-width: 1152px) 540px, (min-width: 768px) 50vw, 100vw";
   return (
@@ -58,9 +60,9 @@ export function PublicacionCard({
         <span className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">
           {categoria}
         </span>
-        <h2 className="font-serif text-2xl leading-snug text-balance">
+        <Titulo className="font-serif text-2xl leading-snug text-balance">
           {titulo}
-        </h2>
+        </Titulo>
         <span className="leading-relaxed text-white/75">{resumen}</span>
         <span className="mt-auto inline-flex items-center gap-2 pt-3 text-sm font-medium text-gold">
           {accion}

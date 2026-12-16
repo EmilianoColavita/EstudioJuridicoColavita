@@ -34,6 +34,18 @@ export const home = {
     ctaHref: "/quienes-somos",
   },
 
+  publicaciones: {
+    titulo: "Artículos, jurisprudencia y publicaciones",
+    ctaTexto: "Ver todas las publicaciones",
+    maxArticulos: 3,
+  },
+
+  // Brief, sección 7
+  instagram: {
+    titulo: "Estamos en redes sociales",
+    ctaTexto: "Ver perfil en Instagram",
+  },
+
   hero: {
     texto:
       "Asesoramiento y representación legal integral, con dedicación, profesionalismo y transparencia. Desde La Plata y con alcance en todo el país: estés donde estés, tu caso queda en manos de especialistas.",
