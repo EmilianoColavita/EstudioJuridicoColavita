@@ -36,6 +36,8 @@
 | `public/images/dr-colavita-avatar-estudio.webp` | Avatar del Dr. en el cierre de las landings | Recorte de `dr-colavita-estudio.jpeg`. |
 | `public/images/dr-colavita-portada.jpg` | Foto de presentación del Dr. (Home y Quiénes somos) | Foto propia del cliente (`FOTO PORTADA.heic`); conversión a sRGB y viñeta navy en los bordes. |
 | `public/images/dr-colavita-avatar-portada.webp` | Avatar del Dr. en los cierres | Recorte de la misma foto del cliente. |
+| `public/images/publicaciones/notebook-entreabierta.jpg` | Artículo "Violación a la Intimidad por WhatsApp" | One Idea LLC, "Laptop Keyboard" — [rawpixel](https://www.rawpixel.com/image/5969386/laptop-keyboard-glow) / [StockSnap](https://stocksnap.io/photo/laptop-keyboard-QGU10TMNPE) — CC0 (dominio público) |
+| `public/images/publicaciones/farandulitica-tapa.jpg` | Tapa del libro *Farandulítica* | Del cliente: extraída del PDF del libro. |
 
 ## Atribución obligatoria en el sitio
 

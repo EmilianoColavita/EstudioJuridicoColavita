@@ -1,0 +1,128 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { VolverAPublicaciones } from "@/components/publicaciones/VolverAPublicaciones";
+import { CierreWhatsApp } from "@/components/sections/CierreWhatsApp";
+import { Container } from "@/components/ui/Container";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { WhatsAppFloating } from "@/components/whatsapp/WhatsAppFloating";
+import { publicaciones } from "@/content/publicaciones";
+import { site } from "@/content/site";
+import { retraso } from "@/lib/animaciones";
+import { getPost, getPosts } from "@/lib/publicaciones";
+
+// Con cacheComponents no existe `dynamicParams = false`: los slugs desconocidos se cortan con notFound()
+export async function generateStaticParams() {
+  return (await getPosts()).map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/publicaciones/[slug]">): Promise<Metadata> {
+  const post = await getPost((await params).slug);
+  if (!post) return {};
+  const url = `/publicaciones/${post.slug}`;
+  return {
+    title: post.seo.title,
+    description: post.seo.description,
+    alternates: { canonical: url },
+    openGraph: {
+      title: post.seo.title,
+      description: post.seo.description,
+      url,
+      type: "article",
+      images: [post.imagen.src],
+    },
+  };
+}
+
+export default async function ArticuloPage({
+  params,
+}: PageProps<"/publicaciones/[slug]">) {
+  const post = await getPost((await params).slug);
+  if (!post) notFound();
+  const { Contenido } = post;
+
+  return (
+    <>
+      <article>
+        <header className="relative isolate overflow-hidden border-b border-gold/40 bg-navy text-white">
+          <Image
+            src={post.imagen.src}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="hero-fondo -z-20 object-cover object-[50%_60%]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-linear-to-t from-navy via-navy/75 to-navy/50"
+          />
+          <Container className="py-10 sm:py-16">
+            <div className="mx-auto flex max-w-3xl flex-col items-start">
+              <VolverAPublicaciones />
+              <p
+                className="hero-entrada mt-10 text-xs font-semibold tracking-[0.16em] text-gold uppercase sm:mt-16"
+                style={retraso(200)}
+              >
+                {post.categoria}
+              </p>
+              <h1 className="hero-barrido mt-3 font-serif text-4xl leading-tight text-balance sm:text-5xl">
+                {post.titulo}
+              </h1>
+              <p
+                className="hero-entrada mt-6 text-lg leading-relaxed text-white/85"
+                style={retraso(700)}
+              >
+                {post.resumen}
+              </p>
+            </div>
+          </Container>
+        </header>
+
+        <Container className="py-14 sm:py-20">
+          <div className="mx-auto max-w-3xl">
+            <Contenido />
+          </div>
+        </Container>
+      </article>
+
+      <CierreWhatsApp
+        ctaTexto={publicaciones.ctaTexto}
+        mensaje={site.whatsapp.mensajeGenerico}
+        area="general"
+      />
+      <WhatsAppFloating
+        mensaje={site.whatsapp.mensajeGenerico}
+        area="general"
+      />
+
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: post.titulo,
+          description: post.resumen,
+          image: new URL(post.imagen.src, site.url).toString(),
+          mainEntityOfPage: new URL(
+            `/publicaciones/${post.slug}`,
+            site.url,
+          ).toString(),
+          inLanguage: "es-AR",
+          ...(post.fecha && { datePublished: post.fecha }),
+          author: {
+            "@type": "Person",
+            name: site.abogado.nombre,
+            url: new URL("/quienes-somos", site.url).toString(),
+          },
+          publisher: {
+            "@type": "Organization",
+            name: site.nombre,
+            url: site.url,
+          },
+        }}
+      />
+    </>
+  );
+}
