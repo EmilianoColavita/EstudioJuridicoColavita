@@ -80,8 +80,7 @@ export const ciudadanias: Area = {
           icono: Search,
         },
         {
-          // TODO: confirmar con el cliente "etapabilizado" (¿"por etapas"?)
-          titulo: "Presupuesto integral y etapabilizado",
+          titulo: "Presupuesto integral por etapas",
           texto:
             "Sabés exactamente el costo de cada acta, traducción y apostillado.",
           icono: Receipt,
@@ -195,10 +194,9 @@ export const ciudadanias: Area = {
         },
         {
           slug: "derecho-laboral",
-          titulo: "Derecho Laboral",
-          // TODO: confirmar con el cliente "despidos incautados" (¿"injustificados"?)
+          titulo: "Derecho Laboral y ART",
           texto:
-            'Defendemos tus derechos ante despidos incautados, trabajo no registrado ("en negro"), accidentes de trabajo (ART) y diferencias salariales, asegurando la indemnización justa que te corresponde.',
+            'Defendemos tus derechos ante despidos injustificados, trabajo no registrado ("en negro"), accidentes de trabajo (ART) y diferencias salariales, asegurando la indemnización justa que te corresponde.',
         },
       ],
     },

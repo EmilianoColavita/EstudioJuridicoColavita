@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import type { Area } from "./index";
 
-const cta = "Hablá con un especialista en Derecho Civil";
+const cta = "Hablá con un especialista en Derecho Civil y Comercial";
 
 export const civil: Area = {
   slug: "derecho-civil-y-comercial",
@@ -108,7 +108,7 @@ export const civil: Area = {
           },
         },
         {
-          titulo: "Reclamos Económicos y Reclamos de Deudas",
+          titulo: "Reclamos Económicos y Cobro de Deudas",
           texto:
             "Ejecución de deudas, cobros judiciales y extrajudiciales y recupero de créditos.",
           icono: Banknote,
@@ -186,10 +186,9 @@ export const civil: Area = {
         },
         {
           slug: "derecho-laboral",
-          titulo: "Derecho Laboral",
-          // TODO: confirmar con el cliente "despidos incautados" (¿"injustificados"?)
+          titulo: "Derecho Laboral y ART",
           texto:
-            'Defendemos tus derechos ante despidos incautados, trabajo no registrado ("en negro"), accidentes de trabajo (ART) y diferencias salariales, asegurando la indemnización justa que te corresponde.',
+            'Defendemos tus derechos ante despidos injustificados, trabajo no registrado ("en negro"), accidentes de trabajo (ART) y diferencias salariales, asegurando la indemnización justa que te corresponde.',
         },
         {
           slug: "ciudadanias-italiana-y-espanola",

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { AreasBands } from "@/components/sections/AreasBands";
 import { CoverageMap } from "@/components/sections/CoverageMap";
 import { LawyerBlock } from "@/components/sections/LawyerBlock";
+import { GoogleReviewsBadge } from "@/components/trust/GoogleReviewsBadge";
 import { Container } from "@/components/ui/Container";
 import { GoldDivider } from "@/components/ui/GoldDivider";
 import { WhatsAppButton } from "@/components/whatsapp/WhatsAppButton";
@@ -63,6 +64,9 @@ export default function Home() {
               >
                 {home.hero.ctaTexto}
               </WhatsAppButton>
+            </div>
+            <div className="hero-entrada [--retraso:1150ms]">
+              <GoogleReviewsBadge />
             </div>
           </div>
         </Container>

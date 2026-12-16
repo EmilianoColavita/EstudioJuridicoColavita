@@ -34,6 +34,8 @@
 | `public/images/dr-colavita-pasaporte.webp` | El Dr. con pasaporte italiano, en el cierre de Ciudadanías | Imagen generada con IA por Emiliano a partir de una foto del Dr.; fondo quitado con `scripts/quitar-damero.mjs` (zona protegida en la camisa). |
 | `public/images/areas/ia-derecho-digital.jpg` | Tarjeta "Inteligencia Artificial y Derecho Digital" (Quiénes somos) | Numan Ali — [Unsplash](https://unsplash.com/photos/llNtovr7ctk) — Unsplash License |
 | `public/images/dr-colavita-avatar-estudio.webp` | Avatar del Dr. en el cierre de las landings | Recorte de `dr-colavita-estudio.jpeg`. |
+| `public/images/dr-colavita-portada.jpg` | Foto de presentación del Dr. (Home y Quiénes somos) | Foto propia del cliente (`FOTO PORTADA.heic`); conversión a sRGB y viñeta navy en los bordes. |
+| `public/images/dr-colavita-avatar-portada.webp` | Avatar del Dr. en los cierres | Recorte de la misma foto del cliente. |
 
 ## Atribución obligatoria en el sitio
 

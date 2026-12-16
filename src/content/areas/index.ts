@@ -93,7 +93,11 @@ export const areasMenu = [
     nombre: "Accidentes de tránsito",
     icono: Car,
   },
-  { slug: "derecho-laboral", nombre: "Derecho laboral", icono: Briefcase },
+  {
+    slug: "derecho-laboral",
+    nombre: "Derecho laboral y ART",
+    icono: Briefcase,
+  },
   {
     slug: "derecho-civil-y-comercial",
     nombre: "Civil y comercial",

@@ -2,7 +2,6 @@ import Image from "next/image";
 import { CircleCheck } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionTitle } from "@/components/ui/SectionTitle";
-import { LawyerCard } from "@/components/trust/LawyerCard";
 import { retraso } from "@/lib/animaciones";
 import { RevealOnView } from "./RevealOnView";
 import type { SeccionProps } from "./types";
@@ -65,41 +64,30 @@ export function AuthorityWall({ seccion, id }: SeccionProps<"authorityWall">) {
             })}
           </ul>
 
-          {/* Logos a la izquierda y el Dr. a la derecha, señalándolos ("nos enfrentamos a ellas") */}
-          <div className="mt-14 grid items-center gap-10 lg:grid-cols-[1fr_360px] lg:gap-6">
-            {/* Acepta una imagen con los logos o, si no hay permiso de uso, los nombres en texto */}
-            <div className="revelar" style={retraso(800)}>
-              {seccion.imagenLogos ? (
-                // Versión con fondo transparente y logos claros (generada desde logos-aseguradoras.jpg)
-                <Image
-                  src={seccion.imagenLogos.src}
-                  alt={seccion.imagenLogos.alt}
-                  width={seccion.imagenLogos.width}
-                  height={seccion.imagenLogos.height}
-                  sizes="(min-width: 1024px) 672px, 100vw"
-                  className="mx-auto w-full max-w-2xl opacity-85 lg:mx-0 lg:ml-auto"
-                />
-              ) : (
-                <ul className="flex flex-wrap justify-center gap-3">
-                  {seccion.aseguradoras.map((nombre) => (
-                    <li
-                      key={nombre}
-                      className="rounded-full border border-white/20 px-4 py-2 text-sm text-white/70"
-                    >
-                      {nombre}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-
-            {/* Apoyado en la base de la sección (compensa el padding inferior); solo escritorio */}
-            <div
-              className="revelar-der hidden lg:-mb-24 lg:block lg:self-end"
-              style={retraso(600)}
-            >
-              <LawyerCard />
-            </div>
+          {/* Acepta una imagen con los logos o, si no hay permiso de uso, los nombres en texto */}
+          <div className="revelar mt-14" style={retraso(800)}>
+            {seccion.imagenLogos ? (
+              // Versión con fondo transparente y logos claros (generada desde logos-aseguradoras.jpg)
+              <Image
+                src={seccion.imagenLogos.src}
+                alt={seccion.imagenLogos.alt}
+                width={seccion.imagenLogos.width}
+                height={seccion.imagenLogos.height}
+                sizes="(min-width: 1024px) 672px, 100vw"
+                className="mx-auto w-full max-w-2xl opacity-85"
+              />
+            ) : (
+              <ul className="flex flex-wrap justify-center gap-3">
+                {seccion.aseguradoras.map((nombre) => (
+                  <li
+                    key={nombre}
+                    className="rounded-full border border-white/20 px-4 py-2 text-sm text-white/70"
+                  >
+                    {nombre}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </RevealOnView>
       </Container>

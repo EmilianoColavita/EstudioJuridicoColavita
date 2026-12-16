@@ -3,7 +3,7 @@ import type { LucideIcon } from "lucide-react";
 import type { AreaSlug } from "./areas";
 import type { Imagen } from "./site";
 
-// Textos de "Quiénes somos" (brief, sección 6 "Quiénes somos / Sobre el titular").
+// Textos de "Quiénes somos". Bio: versión del cliente en docs/OBSERVACIONES.docx (reemplaza a la del brief).
 // El Home (bloque del Dr.) lee la bio y las especialidades de acá: un solo lugar para editarlas.
 export const quienesSomos = {
   seo: {
@@ -13,8 +13,8 @@ export const quienesSomos = {
   },
   antetitulo: "Liderazgo Jurídico, Estrategia y Compromiso en La Plata",
   parrafos: [
-    "Nacido y criado en Ayacucho (Provincia de Buenos Aires), el Dr. Francisco Valentín Colavita se formó en la Universidad Nacional de La Plata (UNLP), donde se graduó como Abogado y Licenciado en Comunicación Social. Actualmente combina el ejercicio libre de la profesión al frente del Estudio Jurídico Colavita.",
-    "Más de diez años de trayectoria en comunicación estratégica, medios y entorno digital aplicados a la litigación moderna.",
+    "Nacido y criado en Ayacucho (Provincia de Buenos Aires), se formó en la Universidad Nacional de La Plata (UNLP), donde se graduó como Abogado y Licenciado en Comunicación Social. Actualmente lidera el Estudio Jurídico Colavita, dirigiendo la estrategia legal de cada caso con atención directa, criterio técnico y un enfoque orientado a resultados.",
+    "Con más de diez años de trayectoria en comunicación estratégica, medios y entorno digital aplicados a la litigación moderna, coordina una red de profesionales y peritos especializados para brindar respaldo integral en La Plata y en todo el país.",
   ],
   especialidadesTitulo: "Especialista en",
   // slug: la landing del área (si existe); IA y Derecho Digital no tiene página propia.

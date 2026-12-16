@@ -25,7 +25,7 @@ const personaJsonLd = {
   name: site.abogado.nombre,
   jobTitle: "Abogado",
   description: quienesSomos.parrafos[0],
-  image: new URL(site.abogado.fotoEstudio.src, site.url).toString(),
+  image: new URL(site.abogado.foto.src, site.url).toString(),
   url: new URL("/quienes-somos", site.url).toString(),
   alumniOf: {
     "@type": "CollegeOrUniversity",

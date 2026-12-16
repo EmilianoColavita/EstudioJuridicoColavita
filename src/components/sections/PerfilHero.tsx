@@ -16,7 +16,7 @@ const cuadradito =
   "flex size-12 items-center justify-center rounded-lg border border-gold/60 text-gold transition-colors hover:border-gold hover:bg-gold hover:text-navy focus-visible:bg-gold focus-visible:text-navy";
 
 /*
-  Encabezado de "Quiénes somos": foto del Dr. en el estudio (marco dorado) + nombre (H1), títulos y bio.
+  Encabezado de "Quiénes somos": foto del Dr. (marco dorado) + nombre (H1), títulos y bio.
   Está arriba de todo: animación solo con CSS (.hero-*), no espera a JS.
 */
 export function PerfilHero({
@@ -35,14 +35,14 @@ export function PerfilHero({
           style={retraso(100)}
         >
           <Image
-            src={abogado.fotoEstudio.src}
-            alt={abogado.fotoEstudio.alt}
-            width={abogado.fotoEstudio.width}
-            height={abogado.fotoEstudio.height}
+            src={abogado.foto.src}
+            alt={abogado.foto.alt}
+            width={abogado.foto.width}
+            height={abogado.foto.height}
             priority
             quality={90}
             sizes="(min-width: 1024px) 440px, (min-width: 640px) 384px, 100vw"
-            className="aspect-[3/4] w-full object-cover object-[50%_15%]"
+            className="aspect-[3/4] w-full object-cover object-center"
           />
         </div>
 
@@ -62,10 +62,11 @@ export function PerfilHero({
             {abogado.nombre}
           </h1>
           <p
-            className="hero-entrada mt-4 font-serif text-lg text-gold italic sm:text-xl"
+            className="hero-entrada mt-4 font-serif text-lg text-balance text-gold italic sm:text-xl"
             style={retraso(800)}
           >
-            {abogado.titulos} · {abogado.matricula}
+            {abogado.cargo} · {abogado.titulos}
+            <span className="mt-1 block text-base">{abogado.matricula}</span>
           </p>
           <div
             className="hero-entrada mt-8 flex flex-col gap-4 text-lg leading-relaxed text-white/80"

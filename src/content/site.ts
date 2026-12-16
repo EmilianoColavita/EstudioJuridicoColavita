@@ -13,58 +13,48 @@ export const site = {
 
   abogado: {
     nombre: "Dr. Francisco Valentín Colavita",
-    matricula: "T° 68 F° 135 CALP",
+    cargo: "Titular y Director del Estudio",
+    // Provincial (CALP) y federal (CFALP)
+    matricula: "T° 68 F° 135 CALP · T° 203 F° 33 CFALP",
     titulos: "Abogado y Lic. en Comunicación Social (UNLP)",
-    // Retrato recortado (WebP con transparencia): el Dr. señalando, en el muro de autoridad de las landings.
-    // Generado con IA por Emiliano; el fondo damero se quitó con scripts/quitar-damero.mjs
-    retrato: {
-      src: "/images/dr-colavita-retrato.webp",
-      alt: "Dr. Francisco Valentín Colavita, abogado, señalando con ambas manos",
-      width: 1254,
-      height: 1600,
-    } satisfies Imagen,
-    // Avatar cuadrado (recorte de la cara de la foto en el estudio), para la firma del cierre de las landings
+    // Avatar cuadrado (recorte de la foto de portada), para la firma del cierre de las landings
     avatar: {
-      src: "/images/dr-colavita-avatar-estudio.webp",
+      src: "/images/dr-colavita-avatar-portada.webp",
       alt: "Dr. Francisco Valentín Colavita",
       width: 400,
       height: 400,
     } satisfies Imagen,
-    // Retrato de cuerpo entero en el estudio (bloque del Dr. en el Home)
-    fotoEstudio: {
-      src: "/images/dr-colavita-estudio.jpeg",
-      alt: "Dr. Francisco Valentín Colavita en su estudio jurídico de La Plata",
-      width: 1024,
-      height: 1536,
+    // Foto de presentación elegida por el Dr. (bloque del Home y Quiénes somos)
+    foto: {
+      src: "/images/dr-colavita-portada.jpg",
+      alt: "Dr. Francisco Valentín Colavita, abogado en La Plata",
+      width: 1200,
+      height: 1600,
     } satisfies Imagen,
   },
 
   whatsapp: {
-    // TODO: número real en formato internacional sin "+" ni espacios (ej. 549221XXXXXXX)
-    numero: "5490000000000",
+    // Formato internacional sin "+" ni espacios
+    numero: "5492213176370",
+    visible: "221 317-6370",
     // TODO: el brief no define mensaje para el Home; confirmar con el cliente
     mensajeGenerico: "Hola Estudio Colavita, quiero hacer una consulta.",
   },
 
   contacto: {
-    direccion: "TODO: dirección del estudio", // TODO
     ciudad: "La Plata, Buenos Aires",
-    horario: "TODO: horario de atención", // TODO
-    email: "TODO@colavitaestudiojuridico.com", // TODO
-    mapsUrl: "https://maps.google.com/", // TODO: link al perfil de Google Maps
+    horario: "Lunes a viernes de 8 a 18 hs",
+    email: "colavita.estudiojuridico@gmail.com",
   },
 
   redes: {
-    instagram: "https://www.instagram.com/", // TODO: perfil real
-    facebook: "https://www.facebook.com/", // TODO: perfil real
+    instagram: "https://www.instagram.com/colavita.estudiojuridico/",
+    facebook:
+      "https://www.facebook.com/p/Colavita-Estudio-Jur%C3%ADdico-100078057280815/",
   },
 
-  // Valores REALES de Google Maps, cargados a mano. Mientras sean null, el badge no muestra números.
-  googleReviews: {
-    puntaje: null as number | null, // TODO
-    cantidad: null as number | null, // TODO
-    url: "https://maps.google.com/", // TODO: link a las reseñas
-  },
+  // Perfil del estudio en Google (insignia de reseñas)
+  googlePerfilUrl: "https://share.google/gpRbZRhLOrgF7HBrp",
 
   // Créditos que la licencia exige mostrar en el sitio (CC BY-SA). Detalle en docs/creditos-imagenes.md
   creditoPortada: {

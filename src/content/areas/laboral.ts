@@ -12,11 +12,11 @@ import {
 } from "lucide-react";
 import type { Area } from "./index";
 
-const cta = "Consultá gratis tu caso laboral por WhatsApp";
+const cta = "Consultá tu caso laboral por WhatsApp";
 
 export const laboral: Area = {
   slug: "derecho-laboral",
-  nombre: "Derecho Laboral",
+  nombre: "Derecho Laboral y ART",
   icono: Briefcase,
   resumenHome:
     "Defensas por despidos, trabajo no registrado, accidentes laborales (ART) y diferencias salariales.",
@@ -24,7 +24,7 @@ export const laboral: Area = {
   seo: {
     title: "Abogado laboral en La Plata",
     description:
-      "Despidos, trabajo en negro, accidentes laborales (ART) y diferencias salariales. Consulta inicial gratuita y honorarios a resultado. Estudio Jurídico Colavita, La Plata.",
+      "Despidos, trabajo en negro, accidentes laborales (ART) y diferencias salariales. Análisis inicial de tu caso y honorarios a resultado. Estudio Jurídico Colavita, La Plata.",
   },
   whatsappMensaje:
     "Hola Estudio Colavita, necesito asesoramiento por un caso laboral.",
@@ -39,7 +39,7 @@ export const laboral: Area = {
       beneficios: [
         {
           titulo: "Asesoramiento inmediato",
-          texto: "Analizamos tu telegrama o situación sin cargo.",
+          texto: "Analizamos tu telegrama o situación.",
         },
         {
           titulo: "Gestión integral",
@@ -74,7 +74,7 @@ export const laboral: Area = {
         "Sabemos la incertidumbre que genera perder el empleo o trabajar sin registración. Por eso, en Estudio Jurídico Colavita asumimos el compromiso junto a vos:",
       items: [
         {
-          titulo: "Consulta inicial gratuita",
+          titulo: "Análisis inicial de tu caso",
           texto: "Evaluamos la viabilidad legal de tu reclamo laboral.",
           icono: MessageCircle,
         },
@@ -111,7 +111,7 @@ export const laboral: Area = {
         {
           titulo: "Trabajo no registrado (en negro)",
           texto:
-            "Intimación para correcta registración o despido indirecto con multas a tu favor.",
+            "Intimación para la correcta registración laboral, reclamo de aportes y despido indirecto con indemnización integral por antigüedad y rubros adeudados.",
           icono: EyeOff,
           imagen: {
             src: "/images/laboral/trabajo-no-registrado.jpg",
@@ -160,7 +160,7 @@ export const laboral: Area = {
         {
           pregunta: "¿Qué pasa si trabajo en negro y me despiden?",
           respuesta:
-            "La ley protege al trabajador no registrado y contempla multas agravadas a tu favor que incrementan de forma notable la indemnización final ante un despido indirecto o sin causa.",
+            "Aunque no estés registrado, tenés los mismos derechos indemnizatorios que un trabajador en blanco. Podés reclamar la indemnización completa por antigüedad, preaviso, integración del mes de despido, vacaciones y aguinaldo proporcional, además de exigir la regularización de tus aportes y los certificados de trabajo.",
         },
         {
           pregunta:

@@ -1,7 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Clock, Mail, MapPin } from "lucide-react";
-import { InstagramIcon, WhatsAppIcon } from "@/components/ui/BrandIcons";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  WhatsAppIcon,
+} from "@/components/ui/BrandIcons";
 import { Container } from "@/components/ui/Container";
 import { GoldDivider } from "@/components/ui/GoldDivider";
 import { site } from "@/content/site";
@@ -38,11 +42,7 @@ export function Footer() {
                 strokeWidth={1.5}
                 aria-hidden="true"
               />
-              <span>
-                {contacto.direccion}
-                <br />
-                {contacto.ciudad}
-              </span>
+              {contacto.ciudad}
             </li>
             <li className="flex gap-3">
               <Clock
@@ -70,7 +70,7 @@ export function Footer() {
                 ubicacion="footer"
                 className="hover:text-gold"
               >
-                WhatsApp
+                {site.whatsapp.visible}
               </WhatsAppLink>
             </li>
             <li className="flex gap-3">
@@ -82,6 +82,17 @@ export function Footer() {
                 className="hover:text-gold"
               >
                 Instagram
+              </a>
+            </li>
+            <li className="flex gap-3">
+              <FacebookIcon className="size-5 shrink-0 text-gold" />
+              <a
+                href={site.redes.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-gold"
+              >
+                Facebook
               </a>
             </li>
           </ul>

@@ -38,13 +38,13 @@ export function LawyerBlock({
           {/* Foto con borde dorado fino */}
           <div className="revelar-izq mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-gold lg:max-w-none">
             <Image
-              src={abogado.fotoEstudio.src}
-              alt={abogado.fotoEstudio.alt}
-              width={abogado.fotoEstudio.width}
-              height={abogado.fotoEstudio.height}
+              src={abogado.foto.src}
+              alt={abogado.foto.alt}
+              width={abogado.foto.width}
+              height={abogado.foto.height}
               quality={90}
               sizes="(min-width: 1024px) 440px, (min-width: 640px) 384px, 100vw"
-              className="revelar-foto aspect-[3/4] w-full object-cover object-[50%_15%]"
+              className="revelar-foto aspect-[3/4] w-full object-cover object-center"
             />
           </div>
 
@@ -62,8 +62,9 @@ export function LawyerBlock({
             >
               {abogado.nombre}
             </h2>
-            <p className="revelar mt-3 font-serif text-lg text-gold italic [--retraso:550ms] sm:text-xl">
-              {abogado.titulos} · {abogado.matricula}
+            <p className="revelar mt-3 font-serif text-lg text-balance text-gold italic [--retraso:550ms] sm:text-xl">
+              {abogado.cargo} · {abogado.titulos}
+              <span className="mt-1 block text-base">{abogado.matricula}</span>
             </p>
 
             <div className="revelar mt-7 flex flex-col gap-4 leading-relaxed text-white/80 [--retraso:700ms]">

@@ -27,7 +27,7 @@ export const accidentes: Area = {
   seo: {
     title: "Abogado de accidentes de tránsito en La Plata",
     description:
-      "Reclamá la indemnización completa que te corresponde por ley. Consulta inicial 100% gratuita y honorarios solo si cobrás. Estudio Jurídico Colavita, La Plata.",
+      "Reclamá la indemnización completa que te corresponde por ley. Análisis inicial de tu caso y honorarios solo si cobrás. Estudio Jurídico Colavita, La Plata.",
   },
   whatsappMensaje:
     "Hola Estudio Colavita, tuve un accidente de tránsito y necesito asesoramiento jurídico sobre mi caso.",
@@ -148,8 +148,11 @@ export const accidentes: Area = {
         "Sabemos el momento difícil que estás pasando. Por eso, en el Estudio Jurídico Colavita trabajamos **100% a resultado**:",
       items: [
         {
-          titulo: "Consulta inicial 100% gratuita",
-          texto: "Analizamos la viabilidad de tu reclamo sin ningún costo.",
+          // "Sin costo" va solo acá y solo por la primera consulta (decisión del cliente).
+          // En el resto del sitio, nada de "consulta gratis": ética profesional.
+          titulo: "Análisis inicial sin costo",
+          texto:
+            "En la primera consulta analizamos la viabilidad de tu reclamo.",
           icono: MessageCircle,
         },
         {
@@ -272,7 +275,7 @@ export const accidentes: Area = {
         {
           pregunta: "¿Tengo que pagar algo para iniciar el trámite?",
           respuesta:
-            "No. En el Estudio Colavita no cobramos nada por adelantado. La consulta es totalmente gratuita y nuestros honorarios se liquidan al final, únicamente si cobrás tu indemnización.",
+            "No. En el Estudio Colavita no cobramos nada por adelantado. Nuestros honorarios se liquidan al final, únicamente si cobrás tu indemnización.",
         },
         {
           pregunta: "¿Qué rubros se pueden reclamar en la indemnización?",
@@ -301,10 +304,9 @@ export const accidentes: Area = {
         },
         {
           slug: "derecho-laboral",
-          titulo: "Derecho Laboral",
-          // TODO: confirmar con el cliente "despidos incautados" (¿"injustificados"?)
+          titulo: "Derecho Laboral y ART",
           texto:
-            'Defendemos tus derechos ante despidos incautados, trabajo no registrado ("en negro"), accidentes de trabajo (ART) y diferencias salariales, asegurando la indemnización justa que te corresponde.',
+            'Defendemos tus derechos ante despidos injustificados, trabajo no registrado ("en negro"), accidentes de trabajo (ART) y diferencias salariales, asegurando la indemnización justa que te corresponde.',
         },
         {
           slug: "ciudadanias-italiana-y-espanola",

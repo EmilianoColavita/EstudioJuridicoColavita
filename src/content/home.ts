@@ -5,7 +5,7 @@ import type { Imagen } from "./site";
 // Textos del Home.
 // - Hero: versión abreviada del brief, acordada con Emiliano.
 // - Servicios: textos del mockup de tarjetas que pasó Emiliano (reemplazan a los del brief).
-// - Dr. Colavita: textual del brief, sección 6 "Quiénes somos / Sobre el titular".
+// - Dr. Colavita: sale de quienes-somos.ts.
 // - Cobertura: textos del mockup de Emiliano; antetítulo y texto basados en "Cobertura nacional" del brief.
 export const home = {
   cobertura: {
@@ -72,9 +72,9 @@ export const home = {
       },
       {
         slug: "derecho-laboral",
-        titulo: "Laboral",
+        titulo: "Derecho Laboral y ART",
         subtitulo: "Abogado Laboral en La Plata",
-        texto: "Reclamos por despido e indemnización laboral.",
+        texto: "Reclamos a ART, por despido e indemnización laboral.",
         imagen: {
           src: "/images/areas/derecho-laboral.jpg",
           alt: "Trabajador con casco y protección auditiva en una obra en construcción",

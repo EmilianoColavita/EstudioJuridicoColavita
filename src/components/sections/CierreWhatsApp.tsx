@@ -44,7 +44,7 @@ export function CierreWhatsApp({
           </div>
 
           <div className="revelar" style={retraso(200)}>
-            <LawyerCard variant="firma" />
+            <LawyerCard />
           </div>
 
           <div className="revelar w-full max-w-xl" style={retraso(400)}>
