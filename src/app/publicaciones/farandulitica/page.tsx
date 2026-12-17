@@ -83,7 +83,7 @@ export default function LibroPage() {
                 <a
                   href={libro.pdf.src}
                   target="_blank"
-                  className={`${boton} bg-gold text-navy hover:brightness-110`}
+                  className={`${boton} boton-relieve boton-dorado duration-300`}
                 >
                   <BookOpen className="size-5" aria-hidden="true" />
                   {libro.pdf.leer}

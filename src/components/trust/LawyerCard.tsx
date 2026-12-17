@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Matricula } from "@/components/ui/Matricula";
 import { site } from "@/content/site";
 
 const { abogado } = site;
@@ -23,7 +24,7 @@ export function LawyerCard() {
         </span>
         <span className="text-sm text-white/75">{abogado.titulos}</span>
         <span className="font-serif text-sm text-gold italic">
-          {abogado.matricula}
+          <Matricula />
         </span>
       </p>
     </div>

@@ -24,7 +24,7 @@ export function CierreWhatsApp({
   return (
     <section
       aria-label="Contacto por WhatsApp"
-      className="relative isolate overflow-hidden border-t border-white/10 py-20 text-white sm:py-28"
+      className="relative isolate overflow-hidden border-t border-white/10 bg-navy py-20 text-white sm:py-28"
     >
       <FondoLuz luz="centro" />
       <Container>
@@ -34,7 +34,7 @@ export function CierreWhatsApp({
               aria-hidden="true"
               className="h-px flex-1 bg-linear-to-r from-transparent to-gold"
             />
-            <span className="font-serif text-sm tracking-[0.25em] text-gold uppercase">
+            <span className="font-serif text-sm tracking-[0.15em] whitespace-nowrap text-gold uppercase sm:tracking-[0.25em]">
               {site.nombre}
             </span>
             <span
@@ -47,12 +47,12 @@ export function CierreWhatsApp({
             <LawyerCard />
           </div>
 
-          <div className="revelar w-full max-w-xl" style={retraso(400)}>
+          <div className="revelar w-full max-w-2xl" style={retraso(400)}>
             <WhatsAppButton
               mensaje={mensaje}
               area={area}
               ubicacion="cierre"
-              className="w-full text-lg"
+              className="w-full sm:text-lg"
             >
               {ctaTexto}
             </WhatsAppButton>

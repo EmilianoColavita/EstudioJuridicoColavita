@@ -44,7 +44,7 @@ export default async function ArticuloPage({
   return (
     <>
       <article>
-        <header className="relative isolate overflow-hidden border-b border-gold/40 bg-navy text-white">
+        <header className="relative isolate overflow-hidden bg-navy text-white">
           <Image
             src={post.imagen.src}
             alt=""
@@ -80,11 +80,17 @@ export default async function ArticuloPage({
           </Container>
         </header>
 
-        <Container className="py-14 sm:py-20">
-          <div className="mx-auto max-w-3xl">
-            <Contenido />
-          </div>
-        </Container>
+        {/*
+          Cuerpo sobre navy, a continuación del encabezado (la foto se funde con el fondo).
+          El primer párrafo va destacado y el último (la firma del abogado), en un recuadro dorado.
+        */}
+        <div className="relative isolate bg-navy text-white">
+          <Container className="pt-10 pb-20 sm:pt-14 sm:pb-28">
+            <div className="mx-auto max-w-3xl [&>h2:first-child+p]:text-xl [&>h2:first-child+p]:text-white/95 [&>p:last-child]:mt-14 [&>p:last-child]:mb-0 [&>p:last-child]:rounded-2xl [&>p:last-child]:border [&>p:last-child]:border-gold/40 [&>p:last-child]:bg-navy-soft/30 [&>p:last-child]:p-6 [&>p:last-child]:text-center [&>p:last-child]:text-balance">
+              <Contenido />
+            </div>
+          </Container>
+        </div>
       </article>
 
       <CierreWhatsApp

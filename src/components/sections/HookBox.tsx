@@ -16,7 +16,7 @@ export function HookBox({ seccion, id }: SeccionProps<"hook">) {
   return (
     <section
       aria-labelledby={id}
-      className={`relative isolate overflow-hidden border-t border-white/10 text-white ${seccion.imagenFondo ? "py-20 sm:py-32" : "py-16 sm:py-24"}`}
+      className={`relative isolate overflow-hidden border-t border-white/10 bg-navy text-white ${seccion.imagenFondo ? "py-20 sm:py-32" : "py-16 sm:py-24"}`}
     >
       {seccion.imagenFondo ? (
         <div aria-hidden="true" className="absolute inset-0 -z-10">

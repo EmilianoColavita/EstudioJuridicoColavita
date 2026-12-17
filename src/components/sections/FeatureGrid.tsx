@@ -40,7 +40,7 @@ export function FeatureGrid({
               return (
                 <li
                   key={item.titulo}
-                  className="revelar group relative isolate flex min-h-84 flex-col overflow-hidden rounded-2xl border border-gold/40 bg-navy-soft/30 p-7 transition-colors hover:border-gold"
+                  className="revelar group relative isolate flex min-h-72 flex-col overflow-hidden rounded-2xl border border-gold/40 bg-navy-soft/30 p-6 transition-colors hover:border-gold sm:min-h-84 sm:p-7"
                   style={retraso(150 + i * 100)}
                 >
                   {item.imagen ? (
@@ -81,8 +81,9 @@ export function FeatureGrid({
                   {/*
                     Bloque de texto de alto fijo y alineado arriba: en cada fila, la línea, el título y la
                     descripción arrancan a la misma altura aunque los textos tengan largos distintos.
+                    En celular hay una sola columna: el texto va directo abajo, sin alto fijo.
                   */}
-                  <div className="mt-auto flex min-h-52 flex-col gap-3 pt-6">
+                  <div className="mt-auto flex flex-col gap-3 pt-6 sm:min-h-52">
                     <span
                       aria-hidden="true"
                       className="block h-px w-10 bg-gold transition-all duration-500 group-hover:w-16"

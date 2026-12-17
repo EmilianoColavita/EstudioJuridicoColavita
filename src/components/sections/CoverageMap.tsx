@@ -91,7 +91,7 @@ export function CoverageMap({
           >
             {contenido.titulo}
           </h2>
-          <p className="revelar mt-3 max-w-xl leading-relaxed text-white/85 [--retraso:500ms] sm:text-lg">
+          <p className="revelar mt-3 max-w-xl leading-relaxed text-balance text-white/85 [--retraso:500ms] sm:text-lg">
             {contenido.texto}
           </p>
           <span

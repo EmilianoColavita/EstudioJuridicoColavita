@@ -75,7 +75,7 @@ export function Hero({ seccion, area }: SeccionProps<"hero">) {
           </ul>
 
           <div
-            className="hero-entrada flex flex-col items-start gap-4 pt-2"
+            className="hero-entrada flex flex-col items-center gap-4 pt-2 sm:items-start"
             style={retraso(1250)}
           >
             <WhatsAppButton

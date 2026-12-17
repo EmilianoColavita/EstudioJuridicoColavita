@@ -17,7 +17,7 @@ export function InstagramBlock({
   return (
     <section
       aria-labelledby={id}
-      className="relative isolate overflow-hidden border-t border-white/10 py-16 text-white sm:py-24"
+      className="relative isolate overflow-hidden border-t border-white/10 bg-navy py-16 text-white sm:py-24"
     >
       <FondoLuz luz="centro" />
       <Container>

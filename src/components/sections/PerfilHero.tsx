@@ -27,7 +27,7 @@ export function PerfilHero({
   parrafos: string[];
 }) {
   return (
-    <section className="relative isolate overflow-hidden border-b border-gold/40 text-white">
+    <section className="relative isolate overflow-hidden border-b border-gold/40 bg-navy text-white">
       <FondoLuz luz="izquierda" />
       <Container className="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[5fr_7fr] lg:gap-16">
         <div className="hero-foto mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-gold lg:max-w-none">

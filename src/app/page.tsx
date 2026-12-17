@@ -76,7 +76,7 @@ export default function Home() {
                 {home.hero.ctaTexto}
               </WhatsAppButton>
             </div>
-            <div className="hero-entrada [--retraso:1150ms]">
+            <div className="hero-entrada flex justify-center [--retraso:1150ms] sm:justify-start">
               <GoogleReviewsBadge />
             </div>
           </div>

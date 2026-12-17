@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/BrandIcons";
 import { Container } from "@/components/ui/Container";
 import { GoldDivider } from "@/components/ui/GoldDivider";
+import { Matricula } from "@/components/ui/Matricula";
 import { site } from "@/content/site";
 import { WhatsAppLink } from "@/components/whatsapp/WhatsAppLink";
 import { navLinks } from "./navLinks";
@@ -17,7 +18,7 @@ export function Footer() {
   return (
     // pb extra en celular para que el botón flotante no tape el contenido
     <footer className="border-t border-gold/20 bg-navy pt-14 pb-24 text-sm text-white/80 md:pb-10">
-      <Container className="grid gap-10 md:grid-cols-3">
+      <Container className="grid gap-10 md:grid-cols-[1fr_auto_auto] lg:grid-cols-3">
         <div className="flex flex-col items-start gap-4">
           <Image
             src={site.logo.src}
@@ -29,14 +30,16 @@ export function Footer() {
           <p>
             {abogado.nombre}
             <br />
-            <span className="text-gold">{abogado.matricula}</span>
+            <span className="text-gold">
+              <Matricula />
+            </span>
           </p>
         </div>
 
         <div>
           <h2 className="mb-4 font-serif text-lg text-white">Contacto</h2>
-          <ul className="flex flex-col gap-3">
-            <li className="flex gap-3">
+          <ul className="flex flex-col">
+            <li className="flex min-h-8 items-center gap-3">
               <MapPin
                 className="size-5 shrink-0 text-gold"
                 strokeWidth={1.5}
@@ -44,7 +47,7 @@ export function Footer() {
               />
               {contacto.ciudad}
             </li>
-            <li className="flex gap-3">
+            <li className="flex min-h-8 items-center gap-3">
               <Clock
                 className="size-5 shrink-0 text-gold"
                 strokeWidth={1.5}
@@ -52,45 +55,48 @@ export function Footer() {
               />
               {contacto.horario}
             </li>
-            <li className="flex gap-3">
+            <li className="flex min-h-8 items-center gap-3">
               <Mail
                 className="size-5 shrink-0 text-gold"
                 strokeWidth={1.5}
                 aria-hidden="true"
               />
-              <a href={`mailto:${contacto.email}`} className="hover:text-gold">
+              <a
+                href={`mailto:${contacto.email}`}
+                className="inline-block py-1.5 hover:text-gold"
+              >
                 {contacto.email}
               </a>
             </li>
-            <li className="flex gap-3">
+            <li className="flex min-h-8 items-center gap-3">
               <WhatsAppIcon className="size-5 shrink-0 text-gold" />
               <WhatsAppLink
                 mensaje={site.whatsapp.mensajeGenerico}
                 area="general"
                 ubicacion="footer"
-                className="hover:text-gold"
+                className="inline-block py-1.5 hover:text-gold"
               >
                 {site.whatsapp.visible}
               </WhatsAppLink>
             </li>
-            <li className="flex gap-3">
+            <li className="flex min-h-8 items-center gap-3">
               <InstagramIcon className="size-5 shrink-0 text-gold" />
               <a
                 href={site.redes.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-gold"
+                className="inline-block py-1.5 hover:text-gold"
               >
                 Instagram
               </a>
             </li>
-            <li className="flex gap-3">
+            <li className="flex min-h-8 items-center gap-3">
               <FacebookIcon className="size-5 shrink-0 text-gold" />
               <a
                 href={site.redes.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-gold"
+                className="inline-block py-1.5 hover:text-gold"
               >
                 Facebook
               </a>
@@ -102,10 +108,13 @@ export function Footer() {
           <h2 className="mb-4 font-serif text-lg text-white">
             Áreas y secciones
           </h2>
-          <ul className="flex flex-col gap-3">
+          <ul className="flex flex-col">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="hover:text-gold">
+                <Link
+                  href={link.href}
+                  className="inline-block py-1.5 hover:text-gold"
+                >
                   {link.label}
                 </Link>
               </li>
@@ -117,7 +126,7 @@ export function Footer() {
       <Container className="mt-12">
         <GoldDivider className="w-full opacity-40" />
         <p className="mt-6 text-xs text-white/60">
-          © {site.nombre} · {abogado.nombre} · {abogado.matricula}
+          © {site.nombre} · {abogado.nombre} · <Matricula />
         </p>
         <p className="mt-2 text-xs text-white/60">
           Foto de portada:{" "}

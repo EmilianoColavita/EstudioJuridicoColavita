@@ -15,6 +15,11 @@
   --color-pearl: #f1efea;
   --color-muted: #555a6b;
   --color-whatsapp: #25d366;
+  /* Extremos del degradado de los botones (ver .boton-relieve) */
+  --color-whatsapp-light: #4be387;
+  --color-whatsapp-deep: #17b152;
+  --color-gold-soft: #dcbd7c;
+  --color-gold-dark: #b0883f;
   --color-alert: #8b2e2e;
   --color-alert-bg: #fbf1f0;
   /* Banderas del ícono de Ciudadanías (tonos apagados para no romper la paleta sobria) */
@@ -34,7 +39,8 @@ html {
 }
 
 body {
-  background: var(--color-cream);
+  /* Navy: todas las páginas son oscuras (también se ve al estirar el scroll en iPhone) */
+  background: var(--color-navy);
   color: var(--color-navy);
 }
 
@@ -300,6 +306,69 @@ body {
   .hero-entrada-der,
   .hero-linea {
     animation: none;
+  }
+}
+
+/*
+  Botones con relleno (WhatsApp y dorado): degradado suave, filo de luz arriba, sombra del mismo color
+  y un reflejo que los cruza al pasar el mouse. En @layer components para que las utilidades
+  de Tailwind (ej. `fixed` en el botón flotante) tengan prioridad.
+*/
+@layer components {
+  .boton-relieve {
+    position: relative;
+    overflow: hidden;
+    color: var(--color-navy);
+    background-image: linear-gradient(
+      135deg,
+      var(--boton-claro),
+      var(--boton-base) 45%,
+      var(--boton-oscuro)
+    );
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, white 45%, transparent),
+      inset 0 -1px 0 color-mix(in srgb, var(--color-navy) 18%, transparent),
+      0 8px 22px -8px color-mix(in srgb, var(--boton-base) 55%, transparent);
+  }
+  .boton-verde {
+    --boton-claro: var(--color-whatsapp-light);
+    --boton-base: var(--color-whatsapp);
+    --boton-oscuro: var(--color-whatsapp-deep);
+  }
+  .boton-dorado {
+    --boton-claro: var(--color-gold-soft);
+    --boton-base: var(--color-gold);
+    --boton-oscuro: var(--color-gold-dark);
+  }
+  .boton-relieve::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 40%;
+    transform: translateX(-150%) skewX(-20deg);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, white 35%, transparent),
+      transparent
+    );
+    pointer-events: none;
+  }
+  .boton-relieve:active {
+    filter: brightness(0.95);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .boton-relieve:hover {
+      translate: 0 -2px;
+      box-shadow:
+        inset 0 1px 0 color-mix(in srgb, white 45%, transparent),
+        inset 0 -1px 0 color-mix(in srgb, var(--color-navy) 18%, transparent),
+        0 14px 28px -8px color-mix(in srgb, var(--boton-base) 65%, transparent);
+    }
+    .boton-relieve:hover::before {
+      transform: translateX(300%) skewX(-20deg);
+      transition: transform 0.8s ease-out;
+    }
   }
 }
 

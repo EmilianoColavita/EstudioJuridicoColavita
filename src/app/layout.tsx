@@ -36,7 +36,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-dvh flex-col font-sans">
         <Header />
-        <main className="flex-1">{children}</main>
+        {/* overflow-x-clip: las fotos que entran desde el costado no ensanchan la página en celular */}
+        <main className="flex-1 overflow-x-clip">{children}</main>
         <Footer />
         <JsonLd data={estudioJsonLd} />
       </body>

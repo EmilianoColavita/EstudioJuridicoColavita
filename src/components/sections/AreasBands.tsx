@@ -118,7 +118,7 @@ export function AreasBands({
                 {/* Lado del texto */}
                 <div className="flex flex-1 items-center px-4 py-10 sm:px-10 lg:px-16 lg:py-16">
                   <div className="flex max-w-lg flex-col items-start gap-4">
-                    <p className="revelar text-sm font-semibold tracking-[0.12em] text-gold uppercase [--retraso:300ms]">
+                    <p className="revelar text-sm font-semibold tracking-[0.12em] text-balance text-gold uppercase [--retraso:300ms]">
                       {item.subtitulo}
                     </p>
                     <h3 className="revelar font-serif text-3xl leading-tight text-balance text-white [--retraso:450ms] sm:text-4xl">

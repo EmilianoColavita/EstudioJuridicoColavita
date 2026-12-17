@@ -14,14 +14,14 @@ export function GoogleReviewsBadge() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="5 estrellas en Google. Ver opiniones en Google"
-      className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm text-navy shadow-sm transition hover:shadow-md sm:gap-3"
+      className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm text-navy shadow-sm transition hover:shadow-md max-[22rem]:gap-1.5 max-[22rem]:px-3 max-[22rem]:text-[0.8125rem] sm:gap-3"
     >
       <GoogleIcon className="size-5 shrink-0" />
       <span className="flex shrink-0 gap-0.5" aria-hidden="true">
         {Array.from({ length: 5 }, (_, i) => (
           <Star
             key={i}
-            className="size-4 fill-gold text-gold"
+            className="size-4 fill-gold text-gold max-[22rem]:size-3.5"
             strokeWidth={1}
           />
         ))}

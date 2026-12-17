@@ -20,6 +20,8 @@ export function WhatsAppLink({
   children: React.ReactNode;
   className?: string;
   "aria-label"?: string;
+  /** Marca los botones grandes: el flotante se esconde mientras haya uno en pantalla */
+  "data-cta-whatsapp"?: string;
 }) {
   return (
     <a
